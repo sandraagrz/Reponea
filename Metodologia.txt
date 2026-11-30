@@ -1,0 +1,187 @@
+REPÓNEA
+METODOLOGÍA, DATOS, FÓRMULAS, REGLAS Y SUPUESTOS
+
+Versión final: 29/11/2026
+
+1. FINALIDAD Y ALCANCE
+
+Reponéa es un prototipo académico B2B para coordinar solicitudes de material de limpieza entre centros de trabajo, almacén, compras y reparto. Los usuarios principales son la persona responsable de la operación y el personal asignado a los centros.
+
+El alcance validado comprende solicitudes, reservas, inventario, reposición, compras, pagos registrados, recepción de mercancía, repartos, incidencias, mensajes locales, informes y gestión básica de centros y equipo. No se incorpora un backend ni una integración real con proveedores, banca, contabilidad, mapas o servicios de inteligencia artificial.
+
+2. ORIGEN Y TRATAMIENTO DE LOS DATOS
+
+Todos los nombres de empresa, personas, centros, direcciones, CIF, IBAN, proveedores, compras, facturas, movimientos, importes, mensajes y fechas históricas son ficticios. Se han creado para permitir recorridos completos sin tratar datos personales o empresariales reales.
+
+El conjunto de demostración incluye:
+
+- 20 referencias de producto.
+- Movimientos de inventario con entradas y salidas firmadas.
+- Solicitudes y líneas con cantidades pedidas, reservadas, enviadas, recibidas, devueltas y canceladas.
+- Compras con proveedor, fechas, cajas, conversión, precio, portes, descuento, IVA y recepción.
+- Repartos, paradas, incidencias, centros, personas y conversaciones.
+- Datos editables de una empresa compradora ficticia.
+
+La web mantiene los datos en localStorage. Reponea.py y Reponea.ipynb conservan un escenario fijo para comprobar resultados reproducibles.
+
+3. MODELO DE INFORMACIÓN
+
+Las entidades principales son Producto, Movimiento, Solicitud, Línea de solicitud, Compra, Línea de compra, Reparto, Parada, Centro, Persona, Mensaje, Proveedor y Empresa compradora.
+
+Los identificadores internos P, MOV, SOL, COM y REP permiten relacionar los registros y mostrar trazabilidad. Los cambios de estado no se presentan únicamente mediante color: también incluyen texto, iconos o etiquetas.
+
+4. FÓRMULAS PRINCIPALES
+
+4.1 Existencias
+
+Existencia física = suma de todos los movimientos firmados del producto
+
+Las entradas se registran con cantidad positiva y las salidas con cantidad negativa.
+
+Reserva vigente = suma de las cantidades reservadas en líneas activas
+
+Disponible = existencia física - reserva vigente
+
+La aplicación impide considerar disponible una cantidad ya comprometida para una solicitud.
+
+4.2 Compras
+
+Importe de líneas = suma de cajas compradas × precio por caja
+
+Base imponible registrada = importe de líneas + portes - descuento
+
+Total de compra = base imponible registrada + IVA registrado
+
+Los importes se redondean a dos decimales. El IVA es un valor de demostración registrado en cada compra; la aplicación no calcula ni presenta documentación fiscal real.
+
+Compras del periodo = suma de compras cuya fecha de pedido pertenece al intervalo seleccionado
+
+Pagos del periodo = suma de compras pagadas cuya fecha de pago pertenece al intervalo seleccionado
+
+Saldo pendiente de esas compras = suma de compras seleccionadas que siguen sin pago registrado
+
+Por esta razón, pagos por fecha de pago no significa lo mismo que compras del periodo: una compra puede haberse realizado en un mes y pagarse en otro.
+
+4.3 Reposición
+
+La propuesta de reposición se basa en cuatro componentes:
+
+1. Disponible actual después de reservas.
+2. Necesidades abiertas aún no cubiertas.
+3. Entradas de compras que llegarían dentro del horizonte.
+4. Ritmo histórico de salidas por día laborable durante una ventana de 90 días naturales.
+
+Ritmo diario = salidas físicas de la ventana / días laborables de la ventana
+
+Horizonte = plazo habitual del proveedor + periodo de abastecimiento
+
+Saldo proyectado por día = disponible + entradas previstas - máximo entre necesidades exigibles y consumo proyectado
+
+Déficit cubrible = máximo déficit posterior a la primera fecha en la que una compra normal podría llegar, incorporando la reserva deseada
+
+Cajas propuestas = redondeo hacia arriba de déficit cubrible / unidades por caja
+
+La necesidad conocida y el consumo estimado no se suman; se utiliza el mayor para evitar duplicar demanda. La falta anterior al plazo se muestra como riesgo temprano porque una compra nueva no podría resolverla a tiempo.
+
+4.4 Días laborables
+
+Los plazos operativos avanzan de lunes a viernes. El escenario no incorpora festivos nacionales, autonómicos o locales. Esa ampliación requeriría un calendario empresarial configurable.
+
+5. REGLAS DE VALIDACIÓN
+
+- Cada producto debe tener un identificador único.
+- El formato de compra, plazo y periodo de abastecimiento deben ser positivos.
+- La reserva deseada no puede ser negativa.
+- La reserva no puede superar la existencia física.
+- Las cantidades pedida, reservada, enviada, recibida, devuelta y cancelada no pueden ser negativas.
+- La cantidad recibida más la devuelta no puede superar la enviada.
+- Una recepción de proveedor no puede superar cajas × unidades por caja.
+- Las fechas límite utilizadas por los casos Python son laborables.
+- Los formularios obligatorios muestran error o confirmación y las acciones sensibles utilizan confirmación.
+- Los datos de empresa se identifican como ficticios; el IBAN de demostración comienza por ES00 para evitar confusión con una cuenta real.
+
+6. CASOS DE CONTRASTE ENTRE HTML Y PYTHON
+
+Caso P1 · Fregasuelos cítrico
+- Físico: 39
+- Reservado: 0
+- Disponible: 39
+- Propuesta de compra: 0 cajas
+- Riesgo temprano: 0
+
+Caso P2 · Guantes de nitrilo M
+- Físico: 12
+- Reservado: 0
+- Disponible: 12
+- Propuesta de compra: 3 cajas
+- Riesgo temprano: 4 unidades
+
+Caso P4 · Limpiacristales
+- Físico: 48
+- Reservado: 3
+- Disponible: 45
+- Propuesta de compra: 0 cajas
+- Riesgo temprano: 0
+
+Resumen económico del escenario reproducible
+- Compras: 1.313,70 euros
+- Pagos: 1.248,58 euros
+- Pendiente: 65,12 euros
+
+Reponea.py contiene aserciones que detienen la ejecución si estos casos dejan de coincidir con las reglas del conjunto de referencia.
+
+7. FECHAS DINÁMICAS Y REPRODUCIBILIDAD
+
+La web toma la fecha del dispositivo al abrirse y actualiza su cabecera, avisos y fechas operativas de demostración. También vuelve a comprobarla al recuperar el foco o cambiar de día.
+
+Python utiliza HOY = 27/11/2026. Esta fecha fija permite ejecutar el mismo análisis en cualquier momento y obtener los resultados de contraste anteriores. No es una contradicción: la web demuestra comportamiento cotidiano y Python demuestra reproducibilidad analítica.
+
+8. FUNCIONAMIENTO REAL, SIMULACIÓN Y AMPLIACIONES
+
+Funcionamiento real dentro del prototipo
+- Formularios, validaciones, filtros y cambios de estado.
+- Cálculo de existencias, reservas, disponible, compras y propuestas de reposición.
+- Persistencia local, copia JSON y restablecimiento.
+- Generación local de PDF, Excel y archivos de control.
+- Diseño responsive y navegación por perfiles.
+
+Simulación explícita
+- Empresa, personas, centros, proveedores, importes y documentos.
+- Autenticación y cambio de perfil.
+- Mensajería y notificaciones.
+- Pagos, facturas y vencimientos.
+- Rutas, tiempos, tráfico y confirmaciones de entrega.
+- Poni, que responde mediante reglas y contenido preparado.
+
+Posibles ampliaciones, fuera del alcance entregado
+- Backend, usuarios autenticados y permisos reales.
+- Base de datos compartida y sincronización multidispositivo.
+- Integración contable, bancaria, fiscal y con proveedores.
+- Calendarios de festivos, mapas, tráfico y firma electrónica.
+- Pruebas con usuarios reales y métricas longitudinales.
+- Recomendación predictiva solo si existieran datos suficientes y evaluación de calidad.
+
+9. ARQUITECTURA TÉCNICA
+
+Reponea.html es una aplicación web estática autocontenida. Integra HTML semántico, CSS, JavaScript, fuentes, SVG y las bibliotecas necesarias para exportar archivos. El estado se serializa en localStorage. No se cargan recursos remotos ni se incluyen secretos.
+
+Reponea.py implementa con módulos estándar las reglas analíticas esenciales. Reponea.ipynb organiza el mismo análisis en celdas de preparación, datos, empresa, reglas y comprobación reproducible.
+
+La separación permite presentar una interfaz utilizable y, al mismo tiempo, contrastar los cálculos principales en un lenguaje de análisis independiente del navegador.
+
+10. SUPUESTOS Y LÍMITES
+
+- Semana laboral de lunes a viernes, sin festivos.
+- Una unidad de inventario definida por referencia.
+- Precios, IVA y condiciones de pago introducidos manualmente.
+- El consumo histórico es orientativo y no demuestra causalidad ni predicción.
+- El inventario es coherente dentro del escenario, pero no se concilia con un almacén real.
+- La información se conserva solo mientras el navegador mantenga localStorage.
+- La demostración no sustituye un ERP, software contable, sistema de rutas ni documentación fiscal.
+
+11. CRITERIO DE DISEÑO
+
+Se prioriza completar tareas frecuentes con pocos pasos, mostrar el estado del sistema, prevenir errores y conservar trazabilidad. La interfaz agrupa la navegación por Día a día, Material y dinero y Organización. Las etiquetas de estado combinan texto y color; los formularios mantienen etiquetas visibles; los elementos interactivos muestran foco; las tablas se adaptan mediante desplazamiento controlado en pantallas pequeñas.
+
+La solución mantiene un alcance proporcional al trabajo académico: demuestra procesos completos sin afirmar integraciones que no existen.
+

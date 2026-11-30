@@ -1,0 +1,140 @@
+REPÓNEA
+REGISTRO DE PRUEBAS DE LA VERSIÓN FINAL
+
+Fecha de cierre: 29/11/2026
+Ámbito: prototipo académico local con datos ficticios
+
+1. IDENTIDAD DE LOS ARCHIVOS COMPROBADOS
+
+Reponea.html
+- Tamaño: 1.439.341 bytes
+- SHA-256: 2ece17606d10d2921680e5493205a202fa3337d9f7ff1d1e017dc805ebeaa2ca
+
+Reponea.py
+- Tamaño: 26.926 bytes
+- SHA-256: 6ed17591306b72df9ee02410307f311e38d864a7f318db0acd5456f728352aac
+
+Reponea.ipynb
+- Tamaño: 32.361 bytes
+- SHA-256: efa35d6fbab348a6b586774c05291c3b48f77f7402f654eebb9c7ee618faaa06
+
+Estas huellas corresponden a los tres archivos incluidos en el paquete. La documentación se ha generado alrededor de ellos sin editar la aplicación.
+
+2. ENTORNOS UTILIZADOS
+
+- Navegador compatible con Chromium para la revisión funcional.
+- Vista de escritorio de aproximadamente 1365 píxeles de ancho.
+- Vista móvil reproducida con un ancho de 390 píxeles y 844 píxeles de alto.
+- Python 3.12.14 para la comprobación del archivo .py.
+- Ejecución secuencial de las celdas de código del cuaderno en un espacio de nombres limpio.
+
+3. PRUEBAS FUNCIONALES REALIZADAS
+
+P01 · Apertura local
+Resultado: SUPERADA
+Se abre la portada sin servidor y aparecen el aviso de datos ficticios, los perfiles y la explicación inicial.
+
+P02 · Entrada como Responsable
+Resultado: SUPERADA
+Se muestran navegación agrupada, fecha automática, notificaciones, indicadores y tareas prioritarias.
+
+P03 · Entrada como Personal
+Resultado: SUPERADA
+Se muestran centros asignados, horarios, solicitudes abiertas, entregas y necesidades sugeridas.
+
+P04 · Solicitud de material
+Resultado: SUPERADA
+El formulario muestra el recorrido Centro, Material y Revisar y enviar. Si existe una solicitud abierta, permite añadir material o crear una solicitud separada.
+
+P05 · Estados y trazabilidad
+Resultado: SUPERADA
+Las solicitudes muestran prioridad, estado, histórico, cantidades y propuestas de cambio con texto además del color.
+
+P06 · Flujo de mensajes simulado
+Resultado: SUPERADA
+Se comprobó la conversación asociada a una petición para añadir material y su respuesta por la responsable.
+
+P07 · Almacén y ficha de producto
+Resultado: SUPERADA
+La tabla muestra físico, reservado, disponible y pedido. La ficha abre métricas, propuesta de reposición, datos utilizados, solicitudes y movimientos.
+
+P08 · Entrada y ajuste de inventario
+Resultado: SUPERADA EN INTERFAZ
+Los formularios se abren y presentan tipos de ajuste, cantidad y motivo. No se validó con un almacén real.
+
+P09 · Compras y recepción
+Resultado: SUPERADA
+Se muestran compra, proveedor, fecha, llegada prevista, recepción, pago, factura, base y total. La ficha diferencia mercancía y pago.
+
+P10 · Factura ficticia PDF
+Resultado: SUPERADA
+Se generó y abrió un PDF válido con proveedor, comprador, detalle, totales, fecha y hora, aviso ficticio y estado de pago.
+
+P11 · Hoja de reparto PDF
+Resultado: SUPERADA
+Se generó y abrió un PDF válido con carga, paradas, franjas, material, notas, encabezado y espacios de firma.
+
+P12 · Exportación Excel
+Resultado: SUPERADA
+Se generó un archivo Excel válido con hoja de información y hojas de datos. La cabecera incluye empresa, fecha y hora de generación.
+
+P13 · Centro de documentos
+Resultado: SUPERADA
+Informes agrupa hojas de reparto, facturas ficticias, Excel, resumen, compras mensuales, lista de compra y copia JSON.
+
+P14 · Centros y equipo
+Resultado: SUPERADA
+Se visualizan solicitudes abiertas, recepción, consumo, personas, horarios y acciones de alta, edición, archivo y recuperación.
+
+P15 · Datos de empresa
+Resultado: SUPERADA
+Los datos ficticios son editables y se reutilizan en documentos. El formulario previene un IBAN que no comience por ES00.
+
+P16 · Fecha automática
+Resultado: SUPERADA
+El 29/11/2026 la cabecera mostró domingo, 29 de noviembre de 2026. La lógica obtiene la fecha del dispositivo y la revisa al recuperar el foco o cambiar de día.
+
+P17 · Diseño móvil
+Resultado: SUPERADA
+La portada, el panel, el menú lateral y la vista de compras se revisaron a 390 píxeles. Los controles principales permanecen accesibles y las tablas conservan desplazamiento interno.
+
+P18 · Errores de consola de la aplicación
+Resultado: SUPERADA
+No se observaron errores propios de Reponéa durante los recorridos revisados.
+
+P19 · Ejecución de Reponea.py
+Resultado: SUPERADA
+El archivo compila y termina sin excepciones. Las aserciones de validación, días laborables, existencias y reposición se superan.
+
+P20 · Coherencia de casos
+Resultado: SUPERADA
+Resultados obtenidos:
+- P1: físico 39, reservado 0, disponible 39, propuesta 0, riesgo 0.
+- P2: físico 12, reservado 0, disponible 12, propuesta 3 cajas, riesgo 4.
+- P4: físico 48, reservado 3, disponible 45, propuesta 0, riesgo 0.
+- Compras 1.313,70 euros; pagos 1.248,58 euros; pendiente 65,12 euros.
+
+P21 · Estructura de Reponea.ipynb
+Resultado: SUPERADA
+El cuaderno contiene diez celdas: cinco explicativas y cinco de código. Las celdas de código se ejecutan en orden y reproducen el resultado de Reponea.py.
+
+P22 · Integridad del ZIP
+Resultado: SUPERADA
+El paquete final se creó con los ocho archivos enumerados en Instrucciones.txt. La comprobación de integridad concluyó sin errores y se verificó que no incorpora archivos temporales ni versiones anteriores.
+
+4. COMPROBACIONES PENDIENTES O FUERA DE ALCANCE
+
+- Pruebas formales con usuarios reales y métricas de éxito de tarea.
+- Auditoría completa con lector de pantalla.
+- Matriz exhaustiva de navegadores y dispositivos físicos.
+- Rendimiento con miles de productos, movimientos o solicitudes.
+- Sincronización entre varios usuarios o dispositivos.
+- Seguridad de backend, autenticación, autorización y recuperación de cuenta.
+- Integraciones reales con ERP, proveedores, banca, contabilidad, mapas o correo.
+- Validez fiscal de las facturas y validez legal de firmas o documentos.
+- Exactitud de tráfico, rutas o tiempos de entrega.
+
+5. CONCLUSIÓN DE PRUEBAS
+
+La versión es adecuada para una demostración académica local y permite completar los recorridos principales de responsable y personal. Los límites pendientes se deben a que se entrega un prototipo autocontenido, no a que se presenten como reales funciones no implementadas.
+

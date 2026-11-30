@@ -1,0 +1,118 @@
+REPOSICIÓN DE MATERIALES REPÓNEA
+INSTRUCCIONES DE APERTURA, USO Y DEMOSTRACIÓN
+
+Versión final: 29/11/2026
+Proyecto académico de Diseño Avanzado de Interfaces · URJC
+Todos los datos de la demostración son ficticios.
+
+1. CONTENIDO DEL PAQUETE
+
+- Reponea.html: aplicación completa y autocontenida para abrir en un navegador.
+- Reponea.py: reproducción en Python de las principales reglas y cálculos.
+- Reponea.ipynb: cuaderno con el mismo código organizado por bloques y explicado en español.
+- Instrucciones.txt: este manual de apertura, uso, restablecimiento y demostración.
+- Metodologia.txt: datos, fórmulas, reglas, supuestos y límites del prototipo.
+- Recursos_y_licencias.txt: relación de recursos incorporados y condiciones de uso.
+- Registro_de_pruebas.txt: pruebas realizadas, resultados y comprobaciones pendientes.
+- Memoria_Reponea.docx: memoria académica editable del proyecto.
+
+No es necesario instalar servidores, bases de datos ni paquetes de programación para usar la web.
+
+2. CÓMO ABRIR LA APLICACIÓN
+
+1. Descomprimir el archivo ZIP completo en una carpeta del ordenador.
+2. Localizar Reponea.html.
+3. Hacer doble clic sobre el archivo.
+4. Si Windows pregunta con qué programa abrirlo, elegir Chrome, Edge, Firefox o Safari.
+5. En la portada, escribir un nombre opcional y seleccionar el perfil Responsable o Personal.
+
+La aplicación funciona como un archivo local. No envía datos a un servidor y no requiere conexión a Internet.
+
+3. RECORRIDO RECOMENDADO PARA LA EXPOSICIÓN
+
+Duración orientativa: entre 8 y 10 minutos.
+
+1. Portada y transparencia
+   - Mostrar el aviso de demo académica y datos ficticios.
+   - Explicar que los cambios se guardan únicamente en el navegador utilizado.
+
+2. Perfil Responsable
+   - Entrar como responsable.
+   - Señalar la fecha automática, las notificaciones y los indicadores del inicio.
+   - Abrir Solicitudes y revisar estados, prioridades y trazabilidad.
+   - Mostrar una solicitud con propuesta de cambio y su conversación asociada.
+
+3. Almacén
+   - Abrir la ficha de un producto.
+   - Explicar físico, reservado y disponible.
+   - Mostrar la propuesta de reposición y los datos utilizados.
+   - Abrir Registrar entrada o Registrar ajuste sin necesidad de confirmar una modificación.
+
+4. Compras
+   - Mostrar proveedor, llegada prevista, recepción, pago, factura, base y total.
+   - Abrir una compra recibida.
+   - Generar su factura ficticia en PDF.
+
+5. Repartos e incidencias
+   - Abrir un reparto.
+   - Explicar carga, paradas y confirmación de la entrega.
+   - Mostrar cómo se registra y resuelve una diferencia o incidencia.
+
+6. Informes
+   - Abrir la pestaña Documentos.
+   - Mostrar hojas de reparto, facturas ficticias e informes agrupados.
+   - Descargar un PDF y un Excel para demostrar las exportaciones con fecha y hora.
+
+7. Centros y equipo
+   - Mostrar solicitudes abiertas, horarios, recepción de material y producto más consumido.
+   - Explicar alta, edición, archivo y recuperación de centros y personas.
+
+8. Perfil Personal
+   - Cambiar a un perfil de empleado.
+   - Mostrar sus centros, horarios y solicitudes abiertas.
+   - Pulsar Solicitar material y explicar el recorrido Centro, Material y Revisar y enviar.
+
+4. GUARDADO, COPIA Y RESTABLECIMIENTO
+
+La aplicación utiliza localStorage, el almacenamiento local del navegador.
+
+- Guardado automático: las acciones de la demo se conservan al cerrar y volver a abrir el archivo en el mismo navegador.
+- Copia de seguridad: en Ajustes y plan, pulsar Descargar copia. Se genera un archivo JSON local.
+- Restauración: en Ajustes y plan, seleccionar Restaurar copia y elegir un JSON creado por la propia aplicación.
+- Restablecimiento: en Ajustes y plan, pulsar Restablecer datos ficticios y confirmar. Se recupera el escenario inicial.
+- Deshacer: cuando está disponible, el bloque de recuperación permite deshacer la última acción compatible.
+
+El guardado no se comparte entre navegadores, perfiles del sistema, ordenadores o teléfonos.
+
+5. ARCHIVOS PYTHON
+
+Reponea.py puede abrirse con cualquier editor de texto. Si se dispone de Python 3, se ejecuta desde una terminal con:
+
+python Reponea.py
+
+Reponea.ipynb puede abrirse en Jupyter Notebook, JupyterLab, Visual Studio Code o Google Colab. Las celdas deben ejecutarse en orden.
+
+La fecha fija del escenario Python es el 27/11/2026 para que los ejemplos sean reproducibles. La web utiliza la fecha real del dispositivo para los elementos operativos. Esta diferencia es deliberada y se explica en Metodologia.txt.
+
+6. LIMITACIONES QUE DEBEN EXPLICARSE
+
+- Es un prototipo académico autocontenido, no un sistema implantado en una empresa real.
+- No existe backend, autenticación real, sincronización ni base de datos compartida.
+- Los pagos, facturas, compras, rutas, mensajes y notificaciones son simulaciones locales.
+- Las rutas no utilizan tráfico ni navegación reales.
+- Poni es un asistente determinista de demostración; no llama a un modelo de inteligencia artificial.
+- Las recomendaciones de reposición usan reglas y datos ficticios, no predicciones entrenadas.
+- Las descargas se generan en el navegador y no tienen validez fiscal ni contractual.
+
+7. COMPROBACIÓN RÁPIDA ANTES DE ENTREGAR
+
+[ ] El ZIP se descomprime sin errores.
+[ ] Reponea.html abre la portada y permite entrar con ambos perfiles.
+[ ] La fecha mostrada coincide con la fecha del dispositivo.
+[ ] Se puede abrir una solicitud, una ficha de producto y una compra.
+[ ] Se genera una factura ficticia PDF y un Excel.
+[ ] La copia JSON se descarga y la opción de restablecimiento está visible.
+[ ] Reponea.py termina sin errores y muestra los casos P1, P2 y P4.
+[ ] Reponea.ipynb conserva sus diez celdas y las explicaciones en español.
+[ ] Todos los archivos descritos en el apartado 1 están dentro del ZIP.
+
